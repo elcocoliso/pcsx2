@@ -44,6 +44,14 @@ private Q_SLOTS:
 	void onTextureDumpChanged();
 	void onTextureReplacementChanged();
 	void onShadeBoostChanged();
+	void onShaderChainEnabledChanged();
+	void onShaderChainBrowseClicked();
+	void onShaderChainClearClicked();
+	void onShaderChainUseGlobalClicked();
+	void onShaderChainOpenFolderClicked();
+	void onShaderChainDownloadClicked();
+	void onShaderChainParametersClicked();
+	void onShaderChainFavoritesClicked();
 	void onCaptureContainerChanged();
 	void onCaptureCodecChanged();
 	void onEnableVideoCaptureChanged();
@@ -56,6 +64,8 @@ private:
 	GSRendererType getEffectiveRenderer() const;
 	void updateRendererDependentOptions();
 	void populateUpscaleMultipliers(u32 max_upscale_multiplier);
+	void updateShaderChainPresetDisplay();
+	void updateShaderChainAvailability();
 
 	Ui::GraphicsSettingsHeader m_header;
 	Ui::GraphicsDisplaySettingsTab m_display;

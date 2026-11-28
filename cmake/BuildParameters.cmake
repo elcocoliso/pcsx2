@@ -24,6 +24,9 @@ if(NOT (WIN32 AND ("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "arm64" OR "${CMAKE_SYST
 	endif()
 	option(USE_VULKAN "Enable Vulkan GS renderer" ON)
 endif()
+if(WIN32 OR APPLE)
+	option(USE_LIBRASHADER "Enable librashader post-processing shader chain (library loaded at runtime)" ON)
+endif()
 
 #-------------------------------------------------------------------------------
 # Path and lib option
