@@ -126,7 +126,7 @@ jobs:
         with:
           fail-on-cache-miss: true
           path: deps
-                    key: ${{ inputs.os }} ${{ inputs.platform }} deps librashader-v2 ${{ hashFiles('.github/workflows/scripts/windows/build-dependencies.bat', '.github/workflows/scripts/common/*.patch') }}
+          key: ${{ inputs.os }} ${{ inputs.platform }} deps librashader-v2 ${{ hashFiles('.github/workflows/scripts/windows/build-dependencies.bat', '.github/workflows/scripts/common/*.patch') }}
 
 
       - name: Generate CMake
