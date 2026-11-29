@@ -161,6 +161,11 @@ if(MSVC AND NOT USE_CLANG_CL)
 	)
 endif()
 
+if(MSVC AND USE_CLANG_CL)
+	# The CI runner has LLVM 20 but the newest MSVC STL asserts Clang 22+ (STL1000); bypass the version check.
+	add_compile_definitions(_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH)
+endif()
+
 if(MSVC)
 	# Disable Exceptions
 	string(REPLACE "/EHsc" "" CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
