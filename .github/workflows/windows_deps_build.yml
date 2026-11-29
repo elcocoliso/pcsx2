@@ -17,7 +17,7 @@ jobs:
     name: "Cache Dependencies"
     runs-on: ${{ inputs.os }}
     # Set some sort of timeout in the event of run-away builds.  We are limited on concurrent jobs so, get rid of them.
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       POWERSHELL_TELEMETRY_OPTOUT: 1
 
@@ -31,10 +31,18 @@ jobs:
         with:
           lookup-only: true
           path: deps
-          key: ${{ inputs.os }} ${{ inputs.platform }} deps ${{ hashFiles('.github/workflows/scripts/windows/build-dependencies.bat', '.github/workflows/scripts/common/*.patch') }}
+          key: ${{ inputs.os }} ${{ inputs.platform }} deps librashader-v2 ${{ hashFiles('.github/workflows/scripts/windows/build-dependencies.bat', '.github/workflows/scripts/common/*.patch') }}
 
       - name: Build Dependencies
         if: steps.cache-deps.outputs.cache-hit != 'true'
         env:
           DEBUG: 0
         run: .github/workflows/scripts/windows/build-dependencies.bat
+
+      - name: Verify librashader was built
+        if: steps.cache-deps.outputs.cache-hit != 'true'
+        shell: cmd
+        run: |
+          echo Contents of deps\bin:
+          dir deps\bin
+          if not exist deps\bin\librashader.dll (echo ERROR: librashader.dll missing after dependency build & exit /b 1)
